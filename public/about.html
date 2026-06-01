@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - OmniBuild</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <div class="min-h-screen">
+    <!-- Header (shared style with index) -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="/public/index.html" aria-label="Go to home">
+            <img class="h-10 w-10 rounded-xl object-cover" src="/images/omni logo.png" alt="OmniBuild logo" />
+          </a>
+          <div>
+            <div class="font-semibold leading-tight">OmniBuild</div>
+            <div class="text-xs text-slate-300">Construction • Management • Reporting</div>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-2">
+          <a href="/public/index.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Home</a>
+          <a href="/public/about.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium bg-white/10 hover:bg-white/15 border border-white/10">About</a>
+          <a href="/public/service.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Services</a>
+
+          <a id="btnAuth" href="/public/auth.html" class="px-3 py-2 rounded-lg text-sm font-medium bg-sky-500 hover:bg-sky-400 text-slate-950 border border-transparent">Sign in</a>
+          <button id="btnDashboard" class="hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Dashboard</button>
+          <button id="btnSignOut" class="hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_10%,rgba(56,189,248,0.35),transparent_40%),radial-gradient(circle_at_90%_20%,rgba(16,185,129,0.25),transparent_45%),radial-gradient(circle_at_50%_90%,rgba(217,70,239,0.18),transparent_45%)]"></div>
+        <div class="max-w-6xl mx-auto px-4 py-14 relative">
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-200">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                Built for foremen • Designed for clarity
+              </div>
+              <h1 class="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">Construction visibility, simplified.</h1>
+              <p class="mt-4 text-slate-300 max-w-xl">
+                OmniBuild is a construction management and reporting system that helps teams log daily work, capture roadblocks, and keep documents organized—so projects stay on track.
+              </p>
+
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href="/public/index.html#sectionServices" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Explore Services</a>
+                <a href="/public/index.html#quote" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-slate-100 border border-white/10 font-semibold">Request a Quote</a>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+                <img class="w-full h-72 md:h-80 rounded-xl object-cover" src="/images/errand (5).jpeg" alt="Construction team" />
+              </div>
+              <div class="absolute -bottom-6 -left-6 right-auto bg-slate-900 border border-white/10 rounded-2xl p-4 shadow-2xl">
+                <div class="text-xs text-slate-300">What we optimize</div>
+                <div class="text-lg font-semibold">Daily accountability</div>
+                <div class="text-sm text-emerald-300 mt-1">Less chasing • More execution</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About content -->
+      <section class="max-w-6xl mx-auto px-4 py-10">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h2 class="text-2xl font-bold">Our mission</h2>
+            <p class="text-slate-300 mt-3 max-w-2xl">
+              Give construction teams a single place to report what happened today, why it happened, and what needs attention next.
+              When details are captured consistently, teams coordinate faster and reduce costly misunderstandings.
+            </p>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="text-xs text-slate-400">Focus</div>
+                <div class="font-bold mt-1">Foreman-first workflows</div>
+                <p class="text-slate-300 text-sm mt-2">Quick logging, clear roadblocks, and organized project context.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="text-xs text-slate-400">Outcome</div>
+                <div class="font-bold mt-1">Better decisions</div>
+                <p class="text-slate-300 text-sm mt-2">Visibility that helps stakeholders act sooner, not later.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-lg font-bold">Why OmniBuild?</h3>
+            <ul class="mt-4 space-y-3 text-slate-300">
+              <li class="flex gap-3">
+                <span class="mt-1 h-5 w-5 rounded-full bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center">
+                  <span class="h-2 w-2 rounded-full bg-emerald-300"></span>
+                </span>
+                <span><span class="text-slate-100 font-semibold">Daily work documented</span> with weather, progress, and blockers.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-5 w-5 rounded-full bg-sky-400/15 border border-sky-400/30 flex items-center justify-center">
+                  <span class="h-2 w-2 rounded-full bg-sky-300"></span>
+                </span>
+                <span><span class="text-slate-100 font-semibold">Document vault</span> for blueprints/photos per project.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-5 w-5 rounded-full bg-fuchsia-400/15 border border-fuchsia-400/30 flex items-center justify-center">
+                  <span class="h-2 w-2 rounded-full bg-fuchsia-300"></span>
+                </span>
+                <span><span class="text-slate-100 font-semibold">Simple reporting</span> that highlights activity and attention areas.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Stats strip -->
+      <section class="max-w-6xl mx-auto px-4 pb-10">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <div class="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <h3 class="text-xl font-bold">Built for real job sites</h3>
+              <p class="text-slate-300 mt-1">Consistent reporting and easy access to project context.</p>
+            </div>
+            <div class="text-xs text-slate-400">Demo UI • Tailwind styling • Express + SQLite backend</div>
+          </div>
+
+          <div class="mt-6 grid md:grid-cols-4 gap-4">
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+              <div class="text-xs text-slate-400">Approach</div>
+              <div class="font-extrabold text-2xl mt-1">Daily</div>
+              <div class="text-sm text-slate-300 mt-1">Logs that keep teams aligned</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+              <div class="text-xs text-slate-400">Artifacts</div>
+              <div class="font-extrabold text-2xl mt-1">Docs</div>
+              <div class="text-sm text-slate-300 mt-1">Blueprints + photos stored per project</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+              <div class="text-xs text-slate-400">Signals</div>
+              <div class="font-extrabold text-2xl mt-1">Roadblocks</div>
+              <div class="text-sm text-slate-300 mt-1">Spot delays early and respond faster</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+              <div class="text-xs text-slate-400">Teamwork</div>
+              <div class="font-extrabold text-2xl mt-1">Clarity</div>
+              <div class="text-sm text-slate-300 mt-1">Simple UI that foremen actually use</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Values / Team -->
+      <section class="max-w-6xl mx-auto px-4 pb-16">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-2xl font-bold">Core values</h3>
+            <p class="text-slate-300 mt-2 max-w-2xl">We design for the reality of construction: fast days, tight timelines, and constant coordination.</p>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="text-xs text-slate-400">1</div>
+                <div class="font-bold mt-1">Speed with structure</div>
+                <p class="text-slate-300 text-sm mt-2">Capture what matters now—without losing consistency.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="text-xs text-slate-400">2</div>
+                <div class="font-bold mt-1">Accountability</div>
+                <p class="text-slate-300 text-sm mt-2">Make daily progress visible across the team.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="text-xs text-slate-400">3</div>
+                <div class="font-bold mt-1">Documentation as standard</div>
+                <p class="text-slate-300 text-sm mt-2">Photos and blueprints kept where decisions are made.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="text-xs text-slate-400">4</div>
+                <div class="font-bold mt-1">Actionable reporting</div>
+                <p class="text-slate-300 text-sm mt-2">Surface issues early—so next steps are obvious.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-lg font-bold">Ready to get started?</h3>
+            <p class="text-slate-300 text-sm mt-2">Jump back to the home page to request a quote or explore services.</p>
+            <div class="mt-6 space-y-3">
+              <a href="/public/index.html#quote" class="block w-full text-center px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold">Request a Quote</a>
+              <a href="/public/index.html" class="block w-full text-center px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-100 font-semibold">Back to Home</a>
+            </div>
+            <div class="mt-6 text-xs text-slate-400">Tip: About is also accessible from the Home navbar.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-8">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-400">
+        © <span id="year"></span> OmniBuild. Demo management system with Express + SQLite + Multer.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function getToken() {
+      return localStorage.getItem('omni_token') || '';
+    }
+
+    function setNavForAuth() {
+      const token = getToken();
+      const signedIn = !!token;
+      document.getElementById('btnAuth').classList.toggle('hidden', signedIn);
+      document.getElementById('btnDashboard').classList.toggle('hidden', !signedIn);
+      document.getElementById('btnSignOut').classList.toggle('hidden', !signedIn);
+    }
+
+    document.getElementById('btnDashboard').addEventListener('click', () => {
+      window.location.href = '/public/index.html?view=dashboard';
+    });
+
+    document.getElementById('btnSignOut').addEventListener('click', () => {
+      localStorage.removeItem('omni_token');
+      setNavForAuth();
+      window.location.href = '/public/index.html';
+    });
+
+    setNavForAuth();
+  </script>
+</body>
+</html>
+

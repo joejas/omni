@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services - OmniBuild</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <div class="min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="/public/index.html" aria-label="Go to home">
+            <img class="h-10 w-10 rounded-xl object-cover" src="/images/omni logo.png" alt="OmniBuild logo" />
+          </a>
+          <div>
+            <div class="font-semibold leading-tight">OmniBuild</div>
+            <div class="text-xs text-slate-300">Construction • Management • Reporting</div>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-2">
+          <a href="/public/index.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Home</a>
+          <a href="/public/about.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium bg-white/10 hover:bg-white/15 border border-white/10">About</a>
+          <a href="/public/service.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium bg-white/10 hover:bg-white/15 border border-white/10">Services</a>
+
+          <a id="btnAuth" href="/public/auth.html" class="px-3 py-2 rounded-lg text-sm font-medium bg-sky-500 hover:bg-sky-400 text-slate-950 border border-transparent">Sign in</a>
+          <button id="btnDashboard" class="hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Dashboard</button>
+          <button id="btnSignOut" class="hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_10%,rgba(56,189,248,0.35),transparent_40%),radial-gradient(circle_at_90%_20%,rgba(16,185,129,0.25),transparent_45%),radial-gradient(circle_at_50%_90%,rgba(217,70,239,0.18),transparent_45%)]"></div>
+        <div class="max-w-6xl mx-auto px-4 py-14 relative">
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-200">
+                <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+                Built for field teams
+              </div>
+              <h1 class="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">Services that keep every day moving.</h1>
+              <p class="mt-4 text-slate-300 max-w-xl">
+                OmniBuild services are centered around daily reporting, clean documentation, and fast visibility into roadblocks—so you can coordinate and respond in real time.
+              </p>
+
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href="/public/index.html#sectionServices" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">See on Home</a>
+                <a href="/public/index.html#quote" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-slate-100 border border-white/10 font-semibold">Request a Quote</a>
+              </div>
+
+              <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div class="text-xs text-slate-300">Workflow</div>
+                  <div class="font-bold">Foreman-first</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div class="text-xs text-slate-300">Reporting</div>
+                  <div class="font-bold">Daily updates</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/5 p-3 col-span-2 sm:col-span-1">
+                  <div class="text-xs text-slate-300">Artifacts</div>
+                  <div class="font-bold">Docs & photos</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+                <img class="w-full h-72 md:h-80 rounded-xl object-cover" src="/images/errand (6).jpeg" alt="Construction team working" />
+              </div>
+              <div class="absolute -bottom-6 -left-6 right-auto bg-slate-900 border border-white/10 rounded-2xl p-4 shadow-2xl">
+                <div class="text-xs text-slate-300">Service focus</div>
+                <div class="text-lg font-semibold">Clarity + accountability</div>
+                <div class="text-sm text-sky-300 mt-1">Less chasing • more building</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services grid -->
+      <section class="max-w-6xl mx-auto px-4 py-10">
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h2 class="text-2xl font-bold">What we provide</h2>
+            <p class="text-slate-300 mt-2">Three core services designed to work together every day.</p>
+          </div>
+          <div class="text-xs text-slate-400">Demo UI • Tailwind styling • Express + SQLite + Multer</div>
+        </div>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-sky-500/15 border border-sky-500/30">
+              <span class="text-sky-300 font-bold">1</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold">Daily Logs</h3>
+            <p class="text-slate-300 mt-2">
+              Capture weather, work performed, and roadblocks—so teams stay aligned and stakeholders see progress clearly.
+            </p>
+            <ul class="mt-4 space-y-2 text-slate-300 text-sm">
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-sky-300"></span>
+                Structured daily entries
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-sky-300"></span>
+                Roadblock visibility
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-sky-300"></span>
+                Clear next-step context
+              </li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/30">
+              <span class="text-emerald-300 font-bold">2</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold">Document Vault</h3>
+            <p class="text-slate-300 mt-2">
+              Upload and organize blueprints and photos per project, keeping artifacts close to the work that produced them.
+            </p>
+            <ul class="mt-4 space-y-2 text-slate-300 text-sm">
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-emerald-300"></span>
+                Project-based storage
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-emerald-300"></span>
+                MIME-aware file listings
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-emerald-300"></span>
+                One-click open after upload
+              </li>
+            </ul>
+          </article>
+
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-fuchsia-400/15 border border-fuchsia-400/30">
+              <span class="text-fuchsia-300 font-bold">3</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold">Reporting</h3>
+            <p class="text-slate-300 mt-2">
+              Lightweight metrics and activity overview help teams and leadership understand where attention is needed.
+            </p>
+            <ul class="mt-4 space-y-2 text-slate-300 text-sm">
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-fuchsia-300"></span>
+                Total projects visibility
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-fuchsia-300"></span>
+                Logged roadblocks tracking
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-fuchsia-300"></span>
+                Uploaded files count
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Call to action -->
+      <section class="max-w-6xl mx-auto px-4 pb-16">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-2xl font-bold">Want services tailored to your site?</h3>
+            <p class="text-slate-300 mt-3 max-w-2xl">
+              Use the quote request on Home to describe your project. This demo captures the request in the UI (no backend persistence).
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="/public/index.html#quote" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold">Request a Quote</a>
+              <a href="/public/index.html" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-100 font-semibold">Back to Home</a>
+            </div>
+
+            <div class="mt-8 rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+              <div class="text-xs text-slate-400">Typical deliverables</div>
+              <div class="mt-3 grid sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-sm font-bold">Implementation</div>
+                  <div class="text-sm text-slate-300 mt-1">Daily logging + vault setup</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-sm font-bold">Training</div>
+                  <div class="text-sm text-slate-300 mt-1">Foremen-first workflow guidance</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-sm font-bold">Reporting cadence</div>
+                  <div class="text-sm text-slate-300 mt-1">Metrics that highlight roadblocks</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-sm font-bold">Documentation standard</div>
+                  <div class="text-sm text-slate-300 mt-1">Consistent file naming + organization</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h4 class="text-lg font-bold">Quick navigation</h4>
+            <div class="mt-4 space-y-3">
+              <a href="/public/about.html" class="block w-full text-center px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-100 font-semibold">About</a>
+              <a href="/public/index.html#sectionServices" class="block w-full text-center px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Services on Home</a>
+              <a href="/public/auth.html" class="block w-full text-center px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-100 font-semibold">Sign in</a>
+            </div>
+
+            <div class="mt-6 text-xs text-slate-400">Tip: Use the Services section in Home for quick browsing.</div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-8">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-400">
+        © <span id="year"></span> OmniBuild. Demo management system with Express + SQLite + Multer.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function getToken() {
+      return localStorage.getItem('omni_token') || '';
+    }
+
+    function setNavForAuth() {
+      const token = getToken();
+      const signedIn = !!token;
+      document.getElementById('btnAuth').classList.toggle('hidden', signedIn);
+      document.getElementById('btnDashboard').classList.toggle('hidden', !signedIn);
+      document.getElementById('btnSignOut').classList.toggle('hidden', !signedIn);
+    }
+
+    document.getElementById('btnDashboard').addEventListener('click', () => {
+      window.location.href = '/public/index.html?view=dashboard';
+    });
+
+    document.getElementById('btnSignOut').addEventListener('click', () => {
+      localStorage.removeItem('omni_token');
+      setNavForAuth();
+      window.location.href = '/public/index.html';
+    });
+
+    setNavForAuth();
+  </script>
+</body>
+</html>
+

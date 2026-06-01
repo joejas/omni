@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniBuild - Access</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center">
+  <div class="w-full">
+    <div class="max-w-lg mx-auto px-4 py-10">
+      <div class="flex items-center gap-3 mb-6">
+<img class="h-10 w-10 rounded-xl object-cover" src="/images/omni logo.png" alt="OmniBuild logo" />
+        <div>
+          <div class="font-semibold leading-tight text-lg">OmniBuild</div>
+          <div class="text-xs text-slate-400">Admin & staff access</div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <h1 class="text-2xl font-bold">Sign in</h1>
+        <p class="text-slate-300 mt-1 text-sm">Use the credentials created on first run.</p>
+
+        <div class="mt-6">
+          <div class="flex gap-2 mb-4">
+            <button id="tabSignIn" class="flex-1 rounded-xl bg-sky-500/20 border border-sky-500/40 px-3 py-2 text-sm font-semibold">Sign in</button>
+            <button id="tabSignUp" class="flex-1 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm font-semibold">Sign up</button>
+          </div>
+
+          <form id="formSignIn" class="grid gap-3">
+            <div>
+              <label class="text-xs text-slate-300">Email</label>
+              <input name="email" type="email" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="admin@company.com" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300">Password</label>
+              <input name="password" type="password" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="mt-2 px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Sign in</button>
+            <div id="signInStatus" class="text-sm text-slate-300"></div>
+          </form>
+
+          <form id="formSignUp" class="grid gap-3 hidden">
+            <div>
+              <label class="text-xs text-slate-300">Full name</label>
+              <input name="name" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Jane Staff" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-300">Email</label>
+              <input name="email" type="email" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="staff@company.com" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-300">Role</label>
+                <select name="role" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm">
+                  <option value="staff">staff</option>
+                  <option value="client">client</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-slate-300">Password</label>
+                <input name="password" type="password" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="••••••••" />
+              </div>
+            </div>
+            <button type="submit" class="mt-2 px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold">Create account</button>
+            <div id="signUpStatus" class="text-sm text-slate-300"></div>
+          </form>
+        </div>
+
+        <div class="mt-6 text-xs text-slate-400">
+          First-run admin credentials are created in the server console. (Recommended: change after sign in.)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000';
+
+    const tabSignIn = document.getElementById('tabSignIn');
+    const tabSignUp = document.getElementById('tabSignUp');
+    const formSignIn = document.getElementById('formSignIn');
+    const formSignUp = document.getElementById('formSignUp');
+    const signInStatus = document.getElementById('signInStatus');
+    const signUpStatus = document.getElementById('signUpStatus');
+
+    function setTabs(mode) {
+      const signInActive = mode === 'signIn';
+      tabSignIn.className = `flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${signInActive ? 'bg-sky-500/20 border border-sky-500/40' : 'bg-white/5 border border-white/10'}`;
+      tabSignUp.className = `flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${!signInActive ? 'bg-sky-500/20 border border-sky-500/40' : 'bg-white/5 border border-white/10'}`;
+      formSignIn.classList.toggle('hidden', !signInActive);
+      formSignUp.classList.toggle('hidden', signInActive);
+      signInStatus.textContent = '';
+      signUpStatus.textContent = '';
+    }
+
+    tabSignIn.addEventListener('click', () => setTabs('signIn'));
+    tabSignUp.addEventListener('click', () => setTabs('signUp'));
+
+    formSignIn.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      signInStatus.textContent = 'Signing in...';
+      const fd = new FormData(formSignIn);
+      const payload = Object.fromEntries(fd.entries());
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/signin`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Sign in failed');
+
+        localStorage.setItem('omni_token', data.token);
+        signInStatus.textContent = 'Success. Redirecting...';
+        // Go to dashboard view on the main website
+        setTimeout(() => (window.location.href = '/public/index.html?view=dashboard'), 800);
+      } catch (err) {
+        signInStatus.textContent = `Error: ${err.message}`;
+      }
+    });
+
+
+    formSignUp.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      signUpStatus.textContent = 'Creating account...';
+      const fd = new FormData(formSignUp);
+      const payload = Object.fromEntries(fd.entries());
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Sign up failed');
+
+        signUpStatus.textContent = 'Account created. You can sign in now.';
+        setTabs('signIn');
+      } catch (err) {
+        signUpStatus.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    setTabs('signIn');
+  </script>
+</body>
+</html>
+

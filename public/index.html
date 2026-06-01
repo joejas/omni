@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniBuild - Construction Company</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small helper for smoother transitions */
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <div class="min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="/public/index.html" aria-label="Go to home">
+<img class="h-10 w-10 rounded-xl object-cover" src="/images/omni logo.png" alt="OmniBuild logo" />
+          </a>
+          <div>
+            <div class="font-semibold leading-tight">OmniBuild</div>
+            <div class="text-xs text-slate-300">Construction • Management • Reporting</div>
+          </div>
+        </div>
+
+        <!-- Desktop + Mobile Nav -->
+        <nav class="flex items-center gap-2">
+          <button id="btnMobileMenu" class="md:hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10" aria-label="Open menu">
+            Menu
+          </button>
+          <div id="mobileMenu" class="hidden md:flex items-center gap-2">
+            
+          
+            <button id="btnHome" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">
+            Home
+          </button>
+          <button id="btnAbout" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">
+            About
+          </button>
+          <button id="btnServices" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">
+            Services
+          </button>
+          <button id="btnDashboard" class="hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">
+            Dashboard
+          </button>
+          <button id="btnAuth" class="px-3 py-2 rounded-lg text-sm font-medium bg-sky-500 hover:bg-sky-400 text-slate-950 border border-transparent">
+            Sign in
+          </button>
+          <button id="btnSignOut" class="hidden px-3 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10">
+            Sign out
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Public View -->
+    <main>
+      <section id="viewPublic" class="view active">
+        <!-- Hero -->
+        <div class="relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_10%_10%,rgba(56,189,248,0.35),transparent_40%),radial-gradient(circle_at_90%_20%,rgba(16,185,129,0.25),transparent_45%),radial-gradient(circle_at_50%_90%,rgba(217,70,239,0.18),transparent_45%)]"></div>
+          <div class="max-w-6xl mx-auto px-4 py-14 relative">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-200">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  Live site reporting & document vault
+                </div>
+                <h1 class="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">
+                  Build on time. Track every day.
+                </h1>
+                <p class="mt-4 text-slate-300 max-w-xl">
+                  OmniBuild helps foremen log daily work, roadblocks, weather, and uploads blueprints/photos in one place.
+                </p>
+
+                <div class="mt-7 flex flex-wrap gap-3">
+                  <button id="btnScrollPortfolio" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">
+                    Explore Projects
+                  </button>
+                  <button id="btnJumpQuote" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-slate-100 border border-white/10 font-semibold">
+                    Request a Quote
+                  </button>
+                </div>
+
+                <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+                    <div class="text-xs text-slate-300">Delivery Focus</div>
+                    <div class="font-bold">Daily Accountability</div>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+                    <div class="text-xs text-slate-300">Documentation</div>
+                    <div class="font-bold">Blueprint Vault</div>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/5 p-3 col-span-2 sm:col-span-1">
+                    <div class="text-xs text-slate-300">Operations</div>
+                    <div class="font-bold">Roadblock Logs</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <img class="w-full h-72 md:h-80 rounded-xl object-cover" src="/images/errand (7).jpeg" alt="Construction site" />
+                </div>
+                <div class="absolute -bottom-6 -left-6 right-auto bg-slate-900 border border-white/10 rounded-2xl p-4 shadow-2xl">
+                  <div class="text-xs text-slate-300">Current Mode</div>
+                  <div class="text-lg font-semibold">On-site Reporting</div>
+                  <div class="text-sm text-emerald-300 mt-1">Uploads & logs save instantly</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About / Services (for nav anchors) -->
+        <div id="sectionAbout" class="max-w-6xl mx-auto px-4 py-10">
+          <div class="relative rounded-3xl border border-white/10 bg-white/5 overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(56,189,248,0.22),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(16,185,129,0.18),transparent_40%),radial-gradient(circle_at_40%_100%,rgba(217,70,239,0.14),transparent_45%)]"></div>
+            <div class="relative p-6 md:p-10">
+              <div class="grid lg:grid-cols-3 gap-8 items-start">
+                <div class="lg:col-span-2">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-200">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    About OmniBuild
+                  </div>
+                  <h3 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight">Construction reporting that stays organized.</h3>
+                  <p class="mt-4 text-slate-300 max-w-2xl">
+                    Typical job sites move fast: weather changes, materials get delayed, and the daily story matters.
+                    OmniBuild helps teams capture what happened, why it happened, and what needs attention next—while keeping documents in one place.
+                  </p>
+
+                  <div class="mt-7 grid sm:grid-cols-2 gap-4">
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                      <div class="text-xs text-slate-400">Mission</div>
+                      <div class="font-bold mt-1">Clarity for every day</div>
+                      <p class="text-slate-300 text-sm mt-2">Turn field activity into consistent, actionable updates.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                      <div class="text-xs text-slate-400">How we help</div>
+                      <div class="font-bold mt-1">Logs + roadblocks + vault</div>
+                      <p class="text-slate-300 text-sm mt-2">Report progress, flag issues early, and store job artifacts.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div class="text-xs text-slate-400">Why teams choose OmniBuild</div>
+                    <ul class="mt-4 space-y-3 text-slate-300">
+                      <li class="flex gap-3">
+                        <span class="mt-1 h-6 w-6 rounded-full bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center">
+                          <span class="h-2 w-2 rounded-full bg-emerald-300"></span>
+                        </span>
+                        <span><span class="text-slate-100 font-semibold">Daily accountability</span> built for foremen.</span>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="mt-1 h-6 w-6 rounded-full bg-sky-400/15 border border-sky-400/30 flex items-center justify-center">
+                          <span class="h-2 w-2 rounded-full bg-sky-300"></span>
+                        </span>
+                        <span><span class="text-slate-100 font-semibold">Blueprint + photo vault</span> per project.</span>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="mt-1 h-6 w-6 rounded-full bg-fuchsia-400/15 border border-fuchsia-400/30 flex items-center justify-center">
+                          <span class="h-2 w-2 rounded-full bg-fuchsia-300"></span>
+                        </span>
+                        <span><span class="text-slate-100 font-semibold">Actionable reporting</span> highlights delays fast.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="relative mt-4 rounded-2xl border border-white/10 overflow-hidden">
+                    <img class="w-full h-56 object-cover" src="/images/errand (6).jpeg" alt="Construction work" />
+                    <div class="absolute bottom-0 left-0 right-0 bg-slate-950/70 backdrop-blur border-t border-white/10 p-3">
+                      <div class="text-xs text-slate-300">Built for real job sites</div>
+                      <div class="text-sm font-semibold text-slate-100">Less chasing. More building.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 rounded-2xl border border-white/10 bg-slate-950/30 p-5">
+                <div class="flex items-start justify-between gap-4 flex-wrap">
+                  <div>
+                    <div class="text-xs text-slate-400">What you get</div>
+                    <div class="text-lg font-bold mt-1">A single, reliable source of daily project truth.</div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                      <div class="text-xs text-slate-400">Documentation</div>
+                      <div class="font-extrabold text-xl mt-1">Centralized</div>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                      <div class="text-xs text-slate-400">Updates</div>
+                      <div class="font-extrabold text-xl mt-1">Daily</div>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                      <div class="text-xs text-slate-400">Signals</div>
+                      <div class="font-extrabold text-xl mt-1">Early</div>
+                    </div>
+                    <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center">
+                      <div class="text-xs text-slate-400">Reporting</div>
+                      <div class="font-extrabold text-xl mt-1">Clear</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div id="sectionServices" class="max-w-6xl mx-auto px-4 py-2">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-2xl font-bold">Services</h3>
+            <div class="mt-5 grid md:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-xs text-slate-400">Daily Logs</div>
+                <div class="font-bold mt-1">Weather + work performed + roadblocks</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-xs text-slate-400">Document Vault</div>
+                <div class="font-bold mt-1">Upload blueprints & photos per project</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div class="text-xs text-slate-400">Reporting</div>
+                <div class="font-bold mt-1">Quick metrics for project activity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolio + Filter -->
+        <div class="max-w-6xl mx-auto px-4 py-10">
+          <div class="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <h2 class="text-2xl font-bold">Project Portfolio</h2>
+              <p class="text-slate-300 mt-1">Filter by status and explore construction sites.</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div>
+                <label class="text-xs text-slate-300">Status</label>
+                <select id="filterStatus" class="mt-1 w-44 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm">
+                  <option value="">All</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Planning">Planning</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-slate-300">Search</label>
+                <input id="searchProjects" type="text" placeholder="e.g., Harborfront" class="mt-1 w-64 max-w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <div id="projectsLoading" class="mt-6 text-slate-300">Loading projects...</div>
+          <div id="projectsGrid" class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <div id="projectsEmpty" class="mt-6 hidden text-slate-300">
+            No projects match your filter.
+          </div>
+        </div>
+
+        <!-- Quote Request Form -->
+        <div id="quote" class="max-w-6xl mx-auto px-4 pb-16">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <div class="flex items-start justify-between gap-6 flex-wrap">
+              <div>
+                <h3 class="text-2xl font-bold">Request a Quote</h3>
+                <p class="text-slate-300 mt-2 max-w-xl">Tell us what you’re building. We’ll follow up with a tailored estimate.</p>
+              </div>
+              <div class="text-xs text-slate-400">Demo form (no backend persistence)</div>
+            </div>
+
+            <form id="quoteForm" class="mt-6 grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs text-slate-300">Full Name</label>
+                <input name="name" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label class="text-xs text-slate-300">Email</label>
+                <input name="email" type="email" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="jane@company.com" />
+              </div>
+              <div>
+                <label class="text-xs text-slate-300">Project Type</label>
+                <input name="type" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Renovation, Fit-Out, Apartments" />
+              </div>
+              <div>
+                <label class="text-xs text-slate-300">Budget Range</label>
+                <input name="budget" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="$50k - $200k" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-xs text-slate-300">Details</label>
+                <textarea name="details" rows="4" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Timeline, address, scope, materials..." ></textarea>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-between gap-4 flex-wrap">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold">
+                  Submit Request
+                </button>
+                <div id="quoteStatus" class="text-sm text-slate-300"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="viewDashboard" class="view">
+        <div class="max-w-6xl mx-auto px-4 py-10">
+          <div class="flex items-start justify-between gap-6 flex-wrap">
+            <div>
+              <h2 class="text-2xl font-bold">Construction Dashboard</h2>
+              <p class="text-slate-300 mt-1">Log daily site reports and manage uploaded documents.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+              <div class="text-xs text-slate-400">API Host</div>
+              <div class="font-mono text-sm">http://localhost:3000</div>
+            </div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="mt-8 grid md:grid-cols-3 gap-4">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+              <div class="text-xs text-slate-400">Total Projects</div>
+              <div id="metricProjects" class="text-3xl font-extrabold mt-2">-</div>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+              <div class="text-xs text-slate-400">Logged Roadblocks</div>
+              <div id="metricRoadblocks" class="text-3xl font-extrabold mt-2">-</div>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+              <div class="text-xs text-slate-400">Uploaded Files</div>
+              <div id="metricFiles" class="text-3xl font-extrabold mt-2">-</div>
+            </div>
+          </div>
+
+          <!-- Dashboard Navigation (user-friendly) -->
+          <div class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-4">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <div>
+                <div class="text-xs text-slate-400">Navigate dashboard</div>
+                <div class="text-sm font-semibold text-slate-100">Jump between Overview, Logs, and Documents</div>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button id="navDashOverview" data-target="dashOverview" class="px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sm font-semibold text-slate-100">Overview</button>
+                <button id="navDashLogs" data-target="dashLogs" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-semibold text-slate-200 hover:bg-white/10">Logs</button>
+                <button id="navDashDocs" data-target="dashDocs" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-semibold text-slate-200 hover:bg-white/10">Documents</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Sections -->
+          <div id="dashOverview" class="scroll-mt-24 mt-8"></div>
+
+          <!-- Site Log Form + Recent Logs -->
+          <div id="dashLogs" class="mt-8 grid lg:grid-cols-2 gap-6 scroll-mt-24">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-bold">Live Site Log</h3>
+              <p class="text-slate-300 text-sm mt-1">Submit a daily foreman report for the selected project.</p>
+
+
+              <form id="logForm" class="mt-5 grid gap-4">
+                <div>
+                  <label class="text-xs text-slate-300">Project</label>
+                  <select id="logProject" required class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm">
+                    <option value="" disabled selected>Select a project...</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="text-xs text-slate-300">Weather</label>
+                  <input id="logWeather" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Sunny, Rain, Windy..." />
+                </div>
+
+                <div>
+                  <label class="text-xs text-slate-300">Work Performed</label>
+                  <textarea id="logWork" rows="3" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Concrete poured, framing installed, MEP rough-in..."></textarea>
+                </div>
+
+                <div>
+                  <label class="text-xs text-slate-300">Roadblocks</label>
+                  <textarea id="logRoadblocks" rows="2" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" placeholder="Delays, inspections, materials missing..."></textarea>
+                </div>
+
+                <button type="submit" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">
+                  Submit Log
+                </button>
+                <div id="logStatus" class="text-sm text-slate-300"></div>
+              </form>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-bold">Recent Roadblock Logs</h3>
+              <p class="text-slate-300 text-sm mt-1">Shows the last few logs for the selected project.</p>
+
+              <div class="mt-4 flex items-center gap-3 flex-wrap">
+                <button id="btnRefreshLogs" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-semibold">Refresh</button>
+              </div>
+
+              <div id="logsLoading" class="mt-5 text-slate-300">Loading logs...</div>
+              <div id="logsList" class="mt-5 space-y-3"></div>
+              <div id="logsEmpty" class="mt-5 hidden text-slate-300">No logs found yet for this project.</div>
+            </div>
+          </div>
+
+          <!-- Dashboard Documents section -->
+          <div id="dashDocs" class="scroll-mt-24"></div>
+
+          <!-- Document Vault -->
+          <div class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="flex items-start justify-between gap-6 flex-wrap">
+              <div>
+                <h3 class="text-lg font-bold">Live Document Vault</h3>
+                <p class="text-slate-300 text-sm mt-1">Upload photos and blueprints. Click to open after upload.</p>
+              </div>
+              <div class="text-xs text-slate-400">Files saved to server: public/uploads/</div>
+            </div>
+
+            <div class="mt-5 grid lg:grid-cols-2 gap-6">
+              <div>
+                <div class="flex items-end gap-4 flex-wrap">
+                  <div class="flex-1">
+                    <label class="text-xs text-slate-300">Project</label>
+                    <select id="docProject" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm">
+                      <option value="" disabled selected>Select a project...</option>
+                    </select>
+                  </div>
+                </div>
+
+                <form id="docForm" class="mt-4 grid gap-3">
+                  <div>
+                    <label class="text-xs text-slate-300">Choose file</label>
+                    <input id="docFile" name="file" type="file" class="mt-1 w-full rounded-xl bg-slate-900/30 border border-white/10 px-3 py-2 text-sm" />
+                  </div>
+                  <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold">
+                    Upload to Vault
+                  </button>
+                </form>
+                <div id="docStatus" class="mt-3 text-sm text-slate-300"></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h4 class="text-sm font-bold">Documents</h4>
+                  <button id="btnRefreshDocs" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-semibold">Refresh</button>
+                </div>
+
+                <div id="docsLoading" class="mt-4 text-slate-300">Loading documents...</div>
+                <div class="overflow-x-auto mt-3">
+                  <table class="min-w-full text-sm" aria-label="Document table">
+                    <thead class="text-slate-300">
+                      <tr class="border-b border-white/10">
+                        <th class="text-left py-3 px-2">Name</th>
+                        <th class="text-left py-3 px-2">Uploaded</th>
+                        <th class="text-left py-3 px-2">Open</th>
+                      </tr>
+                    </thead>
+                    <tbody id="docsTableBody" class="divide-y divide-white/10">
+                      <!-- rows -->
+                    </tbody>
+                  </table>
+                </div>
+                <div id="docsEmpty" class="mt-4 text-slate-300 hidden">No documents uploaded for this project.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-8">
+      <div class="max-w-6xl mx-auto px-4 text-sm text-slate-400">
+        © <span id="year"></span> OmniBuild. Demo management system with Express + SQLite + Multer.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000';
+
+    function getToken() {
+      return localStorage.getItem('omni_token') || '';
+    }
+
+    async function apiFetch(url, options = {}) {
+      const token = getToken();
+      const headers = Object.assign({}, options.headers || {});
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      return fetch(url, Object.assign({}, options, { headers }));
+    }
+
+
+    const viewPublic = document.getElementById('viewPublic');
+    const viewDashboard = document.getElementById('viewDashboard');
+    const btnHome = document.getElementById('btnHome');
+    const btnAbout = document.getElementById('btnAbout');
+    const btnServices = document.getElementById('btnServices');
+    const btnDashboard = document.getElementById('btnDashboard');
+    const btnAuth = document.getElementById('btnAuth');
+    const btnSignOut = document.getElementById('btnSignOut');
+
+    const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+
+    function setNavForAuth() {
+      const token = getToken();
+      const signedIn = !!token;
+      btnDashboard.classList.toggle('hidden', !signedIn);
+      btnSignOut.classList.toggle('hidden', !signedIn);
+      btnAuth.classList.toggle('hidden', signedIn);
+    }
+
+    function showView(which) {
+      const isPublic = which === 'public';
+      viewPublic.classList.toggle('active', isPublic);
+      viewDashboard.classList.toggle('active', !isPublic);
+    }
+
+    function requireAuthThen(fn) {
+      const token = getToken();
+      if (!token) {
+        window.location.href = '/public/auth.html';
+        return false;
+      }
+      return fn();
+    }
+
+
+    btnAbout.addEventListener('click', () => {
+      window.location.href = '/public/about.html';
+    });
+
+    btnServices.addEventListener('click', () => {
+      window.location.href = '/public/service.html';
+    });
+    btnDashboard.addEventListener('click', () => {
+      requireAuthThen(() => {
+        // keep URL in sync for refresh/share
+        const url = new URL(window.location.href);
+        url.searchParams.set('view', 'dashboard');
+        window.location.href = url.toString();
+      });
+    });
+
+    // Dashboard navigation: Home should take user back to main website view
+    btnHome.addEventListener('click', () => {
+      window.location.href = '/public/index.html';
+      closeMobileMenu();
+    });
+
+    // Dashboard navigation: Services should open the dedicated Services page
+    // (Works when the dashboard navbar button is visible)
+    btnServices.addEventListener('click', () => {
+      window.location.href = '/public/service.html';
+      closeMobileMenu();
+    });
+
+
+
+    btnAuth.addEventListener('click', () => {
+      window.location.href = '/public/auth.html';
+    });
+
+
+    btnSignOut.addEventListener('click', () => {
+      localStorage.removeItem('omni_token');
+      setNavForAuth();
+      showView('public');
+      // ensure anchors/clean URL
+      window.location.href = '/public/index.html';
+    });
+
+    // Mobile menu toggles
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (btnMobileMenu && mobileMenu) {
+      btnMobileMenu.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+      });
+    }
+
+    // Close mobile menu after navigation
+    function closeMobileMenu() {
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+    }
+    btnHome.addEventListener('click', closeMobileMenu);
+    btnAbout.addEventListener('click', closeMobileMenu);
+    btnServices.addEventListener('click', closeMobileMenu);
+    btnDashboard.addEventListener('click', closeMobileMenu);
+    btnAuth.addEventListener('click', closeMobileMenu);
+    btnSignOut.addEventListener('click', closeMobileMenu);
+
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Public: Projects grid ----
+    const projectsLoading = document.getElementById('projectsLoading');
+    const projectsGrid = document.getElementById('projectsGrid');
+    const projectsEmpty = document.getElementById('projectsEmpty');
+
+    const filterStatus = document.getElementById('filterStatus');
+    const searchProjects = document.getElementById('searchProjects');
+
+    let allProjects = [];
+
+    function renderProjects() {
+      const status = filterStatus.value;
+      const q = searchProjects.value.trim().toLowerCase();
+
+      const filtered = allProjects.filter(p => {
+        const statusOk = !status || (p.status || '') === status;
+        const text = `${p.name || ''} ${p.location || ''}`.toLowerCase();
+        const qOk = !q || text.includes(q);
+        return statusOk && qOk;
+      });
+
+      projectsGrid.innerHTML = '';
+      if (!filtered.length) {
+        projectsEmpty.classList.remove('hidden');
+        return;
+      }
+      projectsEmpty.classList.add('hidden');
+
+      for (let i = 0; i < filtered.length; i++) {
+        const p = filtered[i];
+        const card = document.createElement('div');
+        card.className = 'group rounded-3xl border border-white/10 bg-white/5 overflow-hidden hover:bg-white/10 transition';
+
+        const fallbackCovers = [
+          '/images/errand (3).jpeg',
+          '/images/errand (4).jpeg',
+          '/images/errand (5).jpeg'
+        ];
+
+        const cover = p.cover_image || fallbackCovers[i % fallbackCovers.length];
+        card.innerHTML = `
+          <div class="h-40 bg-slate-900/30">
+            <img src="${cover}" alt="${(p.name || '').replace(/"/g,'') }" class="w-full h-full object-cover group-hover:scale-[1.02] transition" />
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-bold text-lg leading-tight">${p.name || 'Untitled Project'}</div>
+                <div class="text-sm text-slate-300 mt-1">${p.location || '—'}</div>
+              </div>
+              <div class="text-xs px-2 py-1 rounded-full border border-white/10 bg-white/5 text-slate-200">${p.status || 'Unknown'}</div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-white/10 bg-slate-950/30 p-3">
+                <div class="text-[11px] text-slate-400">Size</div>
+                <div class="font-semibold">${p.size_sqft ? p.size_sqft.toLocaleString() : '—'} sqft</div>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-slate-950/30 p-3">
+                <div class="text-[11px] text-slate-400">Dates</div>
+                <div class="font-semibold">${p.start_date || '—'} <span class="text-slate-400">→</span> ${p.end_date || '—'}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      }
+    }
+
+    async function fetchProjects() {
+      projectsLoading.textContent = 'Loading projects...';
+      try {
+const res = await apiFetch(`${API_BASE}/api/projects`);
+        const data = await res.json();
+        allProjects = data.projects || [];
+        projectsLoading.classList.add('hidden');
+        renderProjects();
+      } catch (e) {
+        projectsLoading.textContent = 'Failed to load projects. Is the server running?';
+      }
+    }
+
+    filterStatus.addEventListener('change', renderProjects);
+    searchProjects.addEventListener('input', renderProjects);
+
+    document.getElementById('btnScrollPortfolio').addEventListener('click', () => {
+      window.scrollTo({ top: document.querySelector('#quote').offsetTop - 420, behavior: 'smooth' });
+    });
+    document.getElementById('btnJumpQuote').addEventListener('click', () => {
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ---- Quote form (demo) ----
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const status = document.getElementById('quoteStatus');
+      status.textContent = `Thanks, ${data.name}! Your request has been captured in this demo UI (no backend storage).`;
+      form.reset();
+      setTimeout(() => { status.textContent = ''; }, 5000);
+    });
+
+    // ---- Dashboard navigation (user-friendly) ----
+    const navDashOverview = document.getElementById('navDashOverview');
+    const navDashLogs = document.getElementById('navDashLogs');
+    const navDashDocs = document.getElementById('navDashDocs');
+    const dashOverviewEl = document.getElementById('dashOverview');
+    const dashLogsEl = document.getElementById('dashLogs');
+    const dashDocsEl = document.getElementById('dashDocs');
+
+    const dashNavButtons = [navDashOverview, navDashLogs, navDashDocs].filter(Boolean);
+
+    function setDashNavActive(targetId) {
+      for (const btn of dashNavButtons) {
+        const active = btn.getAttribute('data-target') === targetId;
+        btn.classList.toggle('bg-sky-500/20', active);
+        btn.classList.toggle('border-sky-500/40', active);
+        btn.classList.toggle('text-slate-100', active);
+
+        btn.classList.toggle('bg-white/5', !active);
+        btn.classList.toggle('border-white/10', !active);
+        btn.classList.toggle('text-slate-200', !active);
+      }
+    }
+
+    function scrollToDashSection(targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setDashNavActive(targetId);
+    }
+
+    if (navDashOverview && navDashLogs && navDashDocs) {
+      navDashOverview.addEventListener('click', () => scrollToDashSection('dashOverview'));
+      navDashLogs.addEventListener('click', () => scrollToDashSection('dashLogs'));
+      navDashDocs.addEventListener('click', () => scrollToDashSection('dashDocs'));
+
+      // IntersectionObserver to highlight active section while scrolling
+      const sections = [dashOverviewEl, dashLogsEl, dashDocsEl].filter(Boolean);
+      if (sections.length) {
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries.filter(e => e.isIntersecting).sort((a, b) => (b.intersectionRatio - a.intersectionRatio))[0];
+          if (!visible) return;
+          setDashNavActive(visible.target.id);
+        }, { root: null, threshold: [0.2, 0.35, 0.5] });
+
+        for (const s of sections) observer.observe(s);
+      }
+    }
+
+    // ---- Dashboard: logs + documents ----
+    const logProject = document.getElementById('logProject');
+    const docProject = document.getElementById('docProject');
+
+
+    const logsLoading = document.getElementById('logsLoading');
+    const logsList = document.getElementById('logsList');
+    const logsEmpty = document.getElementById('logsEmpty');
+
+    const docsLoading = document.getElementById('docsLoading');
+    const docsTableBody = document.getElementById('docsTableBody');
+    const docsEmpty = document.getElementById('docsEmpty');
+
+    const metricProjects = document.getElementById('metricProjects');
+    const metricRoadblocks = document.getElementById('metricRoadblocks');
+    const metricFiles = document.getElementById('metricFiles');
+
+    const logForm = document.getElementById('logForm');
+    const logWeather = document.getElementById('logWeather');
+    const logWork = document.getElementById('logWork');
+    const logRoadblocks = document.getElementById('logRoadblocks');
+    const logStatus = document.getElementById('logStatus');
+
+    const docForm = document.getElementById('docForm');
+    const docFile = document.getElementById('docFile');
+    const docStatus = document.getElementById('docStatus');
+
+    function setProjectOptions() {
+      const selectEls = [logProject, docProject];
+      for (const sel of selectEls) {
+        const current = sel.value;
+        sel.innerHTML = '<option value="" disabled selected>Select a project...</option>';
+        for (const p of allProjects) {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          sel.appendChild(opt);
+        }
+        if (current) sel.value = current;
+      }
+    }
+
+    async function fetchDailyLogs(projectId) {
+      logsLoading.classList.remove('hidden');
+      logsList.innerHTML = '';
+      logsEmpty.classList.add('hidden');
+      try {
+const res = await apiFetch(`${API_BASE}/api/daily-logs/${projectId}`);
+        const data = await res.json();
+        const logs = data.logs || [];
+
+        logsLoading.classList.add('hidden');
+        if (!logs.length) {
+          logsEmpty.classList.remove('hidden');
+          return;
+        }
+
+        for (const l of logs) {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-white/10 bg-slate-950/30 p-4';
+          const created = (l.created_at || '').replace('T', ' ').slice(0, 16);
+
+          const road = (l.roadblocks || '').trim();
+          const hasRoad = road.length > 0;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold">${hasRoad ? 'Roadblock Logged' : 'Daily Update'}</div>
+                <div class="text-xs text-slate-400 mt-1">${created}</div>
+              </div>
+              <div class="text-xs px-2 py-1 rounded-full border ${hasRoad ? 'border-rose-500/30 bg-rose-500/10 text-rose-200' : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200'}">
+                ${hasRoad ? 'Attention' : 'Update'}
+              </div>
+            </div>
+
+            <div class="mt-3 grid sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <div class="text-[11px] text-slate-400">Weather</div>
+                <div class="font-medium">${(l.weather || '—').replace(/</g,'<')}</div>
+              </div>
+              <div class="sm:col-span-2">
+                <div class="text-[11px] text-slate-400">Work Performed</div>
+                <div class="font-medium">${(l.work_performed || '—').replace(/</g,'<')}</div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <div class="text-[11px] text-slate-400">Roadblocks</div>
+              <div class="font-medium text-rose-200">${(l.roadblocks || 'None').replace(/</g,'<')}</div>
+            </div>
+          `;
+
+          logsList.appendChild(card);
+        }
+      } catch (e) {
+        logsLoading.textContent = 'Failed to load logs.';
+      }
+    }
+
+    async function fetchDocuments(projectId) {
+      docsLoading.classList.remove('hidden');
+      docsTableBody.innerHTML = '';
+      docsEmpty.classList.add('hidden');
+
+      try {
+const res = await apiFetch(`${API_BASE}/api/documents/${projectId}`);
+        const data = await res.json();
+        const docs = data.documents || [];
+
+        docsLoading.classList.add('hidden');
+        if (!docs.length) {
+          docsEmpty.classList.remove('hidden');
+          return;
+        }
+
+        for (const d of docs) {
+          const tr = document.createElement('tr');
+          tr.className = 'border-white/10';
+          const created = (d.created_at || '').replace('T', ' ').slice(0, 16);
+          const openUrl = d.local_path;
+
+          tr.innerHTML = `
+            <td class="py-3 px-2">
+              <div class="font-semibold">${(d.original_name || d.filename || 'Document').replace(/</g,'<')}</div>
+              <div class="text-xs text-slate-400">${(d.mime_type || '').replace(/</g,'<')}</div>
+            </td>
+            <td class="py-3 px-2 text-slate-300">${created || '—'}</td>
+            <td class="py-3 px-2">
+              <a class="text-sky-300 hover:underline font-semibold" href="${openUrl}" target="_blank" rel="noreferrer">Open</a>
+            </td>
+          `;
+          docsTableBody.appendChild(tr);
+        }
+      } catch (e) {
+        docsLoading.textContent = 'Failed to load documents.';
+      }
+    }
+
+    async function refreshMetrics() {
+      try {
+        const res = await apiFetch(`${API_BASE}/api/metrics`, { method: 'GET' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Failed to fetch metrics');
+
+        metricProjects.textContent = data.totalProjects ?? 0;
+        metricRoadblocks.textContent = data.loggedRoadblocks ?? 0;
+        metricFiles.textContent = data.uploadedFiles ?? 0;
+      } catch (e) {
+        metricProjects.textContent = '-';
+        metricRoadblocks.textContent = '-';
+        metricFiles.textContent = '-';
+      }
+    }
+
+
+    logProject.addEventListener('change', async () => {
+      const projectId = logProject.value;
+      if (!projectId) return;
+      await fetchDailyLogs(projectId);
+    });
+
+    docProject.addEventListener('change', async () => {
+      const projectId = docProject.value;
+      if (!projectId) return;
+      await fetchDocuments(projectId);
+      await refreshMetrics();
+    });
+
+    document.getElementById('btnRefreshLogs').addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (!logProject.value) return;
+      await fetchDailyLogs(logProject.value);
+    });
+
+    document.getElementById('btnRefreshDocs').addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (!docProject.value) return;
+      await fetchDocuments(docProject.value);
+      await refreshMetrics();
+    });
+
+    logForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      logStatus.textContent = '';
+
+      const project_id = Number(logProject.value);
+      if (!Number.isInteger(project_id) || project_id <= 0) {
+        logStatus.textContent = 'Select a valid project.';
+        return;
+      }
+
+      const payload = {
+        project_id,
+        weather: logWeather.value,
+        work_performed: logWork.value,
+        roadblocks: logRoadblocks.value
+      };
+
+      try {
+        const res = await apiFetch(`${API_BASE}/api/daily-logs`, {
+          method: 'POST',
+
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Failed');
+
+        logStatus.textContent = 'Log saved successfully.';
+        logForm.reset();
+
+        await fetchDailyLogs(project_id);
+        await refreshMetrics();
+        setTimeout(() => { logStatus.textContent = ''; }, 3000);
+      } catch (err) {
+        logStatus.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    docForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      docStatus.textContent = '';
+
+      const project_id = Number(docProject.value);
+      if (!Number.isInteger(project_id) || project_id <= 0) {
+        docStatus.textContent = 'Select a valid project.';
+        return;
+      }
+
+      if (!docFile.files.length) {
+        docStatus.textContent = 'Choose a file to upload.';
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('project_id', String(project_id));
+      fd.append('file', docFile.files[0]);
+
+      try {
+        const res = await apiFetch(`${API_BASE}/api/documents`, {
+          method: 'POST',
+          body: fd
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Upload failed');
+
+        docStatus.textContent = 'Upload successful.';
+        docForm.reset();
+
+        await fetchDocuments(project_id);
+        await refreshMetrics();
+        setTimeout(() => { docStatus.textContent = ''; }, 3000);
+      } catch (err) {
+        docStatus.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // ---- Boot ----
+    (async function init() {
+      await fetchProjects();
+      setProjectOptions();
+      setNavForAuth();
+
+      const url = new URL(window.location.href);
+      const view = url.searchParams.get('view');
+      const token = getToken();
+
+      const wantsDashboard = view === 'dashboard';
+
+      // Default behavior: if signed in, land on dashboard.
+      const defaultProjectName = 'Downtown Office Fit-Out';
+      const defaultProject = allProjects.find(p => (p.name || '') === defaultProjectName);
+      const defaultProjectId = defaultProject?.id;
+
+      if (token && wantsDashboard) {
+        showView('dashboard');
+        if (allProjects.length) {
+          const pid = defaultProjectId ?? allProjects[0].id;
+          logProject.value = pid;
+          docProject.value = pid;
+          await fetchDailyLogs(pid);
+          await fetchDocuments(pid);
+          await refreshMetrics();
+        }
+      } else if (token) {
+        // signed in but no explicit view: default to dashboard
+        showView('dashboard');
+        if (allProjects.length) {
+          const pid = defaultProjectId ?? allProjects[0].id;
+          logProject.value = pid;
+          docProject.value = pid;
+          await fetchDailyLogs(pid);
+          await fetchDocuments(pid);
+          await refreshMetrics();
+        }
+      } else {
+        showView('public');
+      }
+    })();
+
+  </script>
+</body>
+</html>
+
